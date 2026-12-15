@@ -15,7 +15,7 @@
   --teal-crust: #11111b;
   --teal-teal: #94e2d5;
   --teal-selection: #61b6a9;
-  --teal-ring: #598087;
+  --teal-ring: #79bdb5;
   --teal-radius: 9px;
   --teal-panel: 12px;
 }
@@ -214,4 +214,20 @@ generic-modal [role="dialog"] { border-radius: var(--teal-panel) !important; }
 /* --- the keyboard's focus: the desktop's ring -------------------------------------- */
 :focus-visible { outline: 2px solid var(--teal-ring) !important; outline-offset: 1px; }
 /* the panels that take the focus when navigating are not controls */
-main:focus-visible, [tabindex="-1"]:focus-visible { outline: none !important; }
+main:focus-visible, [role="region"][tabindex="-1"]:focus-visible { outline: none !important; }
+
+/* Leave room for the scrubber and playback controls in a narrow window. */
+@media (max-width: 960px) {
+  :root { --teal-panel: 9px; }
+  aside[data-testid="now-playing-bar"] { padding-inline: 6px; }
+}
+
+/* Preserve Spotify's keyboard navigation inside menus with roving tab stops. */
+[role="menuitem"]:focus-visible, [role="option"]:focus-visible {
+  outline-offset: -2px;
+}
+@media (prefers-contrast: more) {
+  :root { --teal-ring: var(--teal-teal); }
+  .main-contextMenu-menu { background-color: var(--teal-base) !important; border-color: var(--teal-overlay); }
+  .os-scrollbar-handle { background-color: var(--teal-overlay) !important; }
+}
